@@ -60,7 +60,7 @@ class Router {
             
         }
         
-        const routeBundle = this._parseUrlTemplateToRouteBundle(rawURL);
+        const routeBundle = this._compilePattern(rawURL);
 
         const {keys , original , regex} = routeBundle;
 
@@ -75,9 +75,11 @@ class Router {
 
     }
 
-    _parseUrlTemplateToRouteBundle(rawURL) {
+    _compilePattern(rawURL) {
         const keys = [];
-        const regexTemplate = rawURL.replace(/:([^\/]+)/g, (_ , key) => {
+        const regexTemplate = rawURL
+            .replace(/\/$/, '')
+            .replace(/:([^\/]+)/g, (_, key) => {
             
             keys.push(key);
             return '([^\/]+)'
@@ -86,7 +88,7 @@ class Router {
 
         return {
 
-            regex: new RegExp(`^${regexTemplate}$`),
+            regex: new RegExp(`^${regexTemplate}(?:/)?$`), // слеш в конце
             keys,
             original: rawURL,
             

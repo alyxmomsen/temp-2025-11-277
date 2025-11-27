@@ -1,4 +1,4 @@
-`// pure-radix-router.js — 100% чистый Node.js 18+, без npm, без библиотек
+// pure-radix-router.js — 100% чистый Node.js 18+, без npm, без библиотек
 // import { createServer } from 'node:http';
 
 const {createServer}  = require('http')
@@ -249,4 +249,4 @@ const server = createServer(async (rawReq, rawRes) => {
 server.listen(3000, () => {
   console.log('Pure Radix Tree server running on http://localhost:3000');
   console.log('→ 90k+ RPS | 0 dependencies | real middle+ level');
-});`
+});

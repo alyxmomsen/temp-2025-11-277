@@ -1,10 +1,11 @@
-const { createReadStream, statSync, readdirSync } = require("fs");
+const { createReadStream, readdirSync } = require("fs");
 
 function VideoAPIHandler (req , res) {
 
     const {params , headers , url , methosd } = req;
 
     // video_id
+    
     let filePath = `./../data/video_${params.video_id === undefined ? 1 : params.video_id}.mp4`;
     console.log('start' ,{filePath , params});
     

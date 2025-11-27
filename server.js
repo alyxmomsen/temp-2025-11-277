@@ -3,6 +3,7 @@ const http = require('http');
 const Router = require('./model/routing/router');
 const IndexRouteHandler = require('./model/routing/handlers/index.handler');
 const VideoAPIHandler = require('./model/routing/handlers/api/src/video.handler');
+const { readFileSync } = require('fs');
 
 
 const router = new Router();
@@ -19,17 +20,11 @@ router.get('/home/:template_id', IndexRouteHandler);
 // router.get('/api/video', VideoAPIHandler);
 router.get('/api/video/:video_id', VideoAPIHandler);
 
-router.get('/foo/bar', (req, res) => {
+
+router.get('/public/styles/main', (req , res) => {
     
-    res.end('ta da da');
-
-});
-
-router.get('/foo/:id', (req, res) => {
-
-    console.log({ params: req.params });
-    
-    res.end('parametred');
+    const css = readFileSync('./public/styles/main.css' , 'utf-8');
+    res.end(css);
 });
 
 

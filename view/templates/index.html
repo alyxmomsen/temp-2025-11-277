@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/public/styles/main">
     <title>Document</title>
 </head>
 <body>
@@ -10,15 +11,41 @@
     <%component%>
     <div>
         <h3>video player</h3>
-        <video src="/api/video/1" controls></video>
+        <video id="video-player" src="/api/video/1" controls></video>
     </div>
     <div>
         <h3>controls</h3>
         <div>
-            <button>1</button>
-            <button>2</button>
-            <button>3</button>
+            <button class="btn" x-content-id="1" >1</button>
+            <button class="btn" x-content-id="2" >2</button>
+            <button class="btn" x-content-id="3" >3</button>
         </div>
     </div>
 </body>
 </html>
+<script defer>
+    
+    const videoPlayer = document.getElementById('video-player');
+
+    const btns = document.getElementsByClassName('btn');
+
+    for (const btn of btns) {
+
+        btn.addEventListener('click' ,(e) => {
+            const attrs = e.target.attributes;
+            console.log(attrs);
+
+            const contentID = attrs['x-content-id'];
+
+            if(contentID === undefined) {
+                return;
+            }
+
+            videoPlayer.src = '/api/video/' + contentID.value;
+            videoPlayer.load();
+        });
+    }
+
+    console.log({btns});
+
+</script>

@@ -1,18 +1,14 @@
 {
-  "name": "simple-server",
+  "name": "vanilla-video-streaming-server",
   "version": "1.0.0",
-  "description": "",
+  "description": "Полностью vanilla Node.js сервер с собственным роутером и Range-стримингом видео",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js"
   },
-  "keywords": [],
+  "keywords": ["node.js", "vanilla", "router", "video-streaming", "http-range"],
   "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "dotenv": "^17.2.3",
-    "pg": "^8.16.3"
-  }
+  "license": "MIT",
+  "type": "commonjs"
 }
+

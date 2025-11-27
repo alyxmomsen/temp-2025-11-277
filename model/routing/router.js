@@ -1,19 +1,21 @@
 class Router {
 
-    _parsePattern(pattern) {
-        
-        const regexPattern = pattern.replace(/:([^\/]+)/g, () => {
-            
-        });
+    
 
+    get(template , handler) {
+        
+
+
+        
     }
+
 
     constructor() {
         
-        this._routes = {
-            'GET': new Map(),
-            'POST': new Map(),
-        }
+        this._routes = new Map();
 
+        ['GET', "POST"].forEach(method => {
+            this._routes.set(method , new Map);
+        });
     }
 }

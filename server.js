@@ -1,6 +1,8 @@
 
 const http = require('http');
 const Router = require('./model/routing/router');
+const IndexRouteHandler = require('./model/routing/handlers/index.handler');
+const VideoAPIHandler = require('./model/routing/handlers/api/src/video.handler');
 
 
 const router = new Router();
@@ -10,11 +12,12 @@ const server = http.createServer((req, res) => {
     // res.end('ding dong');
 });
 
-router.get('/', (req, res) => {
-    
-    res.end('ta da');
-});
+router.get('/', IndexRouteHandler);
+router.get('/home', IndexRouteHandler);
+router.get('/home/:template_id', IndexRouteHandler);
 
+// router.get('/api/video', VideoAPIHandler);
+router.get('/api/video/:video_id', VideoAPIHandler);
 
 router.get('/foo/bar', (req, res) => {
     
